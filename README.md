@@ -22,6 +22,7 @@ Step-by-step run order
 Run everything from the project root. The scripts use relative paths for data/, models/, and results/.
 
 Part 1: BioRED benchmark
+
 1	python phase1_process_biored.py	
 Parses BioRED and builds the tables.
 
@@ -31,13 +32,11 @@ Makes the family-level split (seed 6900).
 3	python phase3_finetune.py	
 Fine-tunes BiomedBERT with 3 seeds.
 
-—	Check data/label_definitions.json	
-The nine label definitions for the zero-shot prompt.
-
 4	python phase4_llm_zero_shot.py	
 Runs Sonnet zero-shot on the dev split as one Message Batch.
 
 Part 2: Colon cancer application
+
 5	python phase5_get_colon_data.py	
 Searches PubMed one year at a time and draws 2,000 abstracts (seed 6900).
 
