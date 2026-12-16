@@ -7,10 +7,8 @@ Claude Sonnet 5.5, prompted zero-shot, with no training examples.
 
 It has two parts. The first scores both systems on the BioRED dev split. The second scores both on 313 drug–gene candidate pairs from 2,000 PubMed colon cancer abstracts, using ChEMBL as the answer key.
 
-The write-up is in report/final_paper.md. This README explains how to re-run the pipeline, what it costs and how long it takes.
-
-Requirements
-Python 3.10 or newer.
+Requirements:
+Python 3.10 or newer
 
 The runs for this project were done on an NVIDIA GeForce RTX 3060 Laptop GPU. 
 
@@ -53,18 +51,19 @@ Computes scores, intervals, McNemar tests, and the 20-pair hand-check sample.
 How long it takes and what it costs
 
 Step	Rough time	Notes
-1–2 (data prep)	minutes	Local work.
 
-3 (BiomedBERT training, 3 seeds × 3 epochs)	many hours	The main cost in time. Depends heavily on the GPU. 
+1–2. (data prep)	minutes	Local work.
 
-4 (dev, Sonnet batch)	under an hour to about a day	Batches usually finish within an hour. The documented window is 24 hours.
+3. (BiomedBERT training, 3 seeds × 3 epochs)	many hours	The main cost in time. Depends heavily on the GPU. 
 
-5 (PubMed sample)	tens of minutes	About 27 year-by-year searches plus fetches. NCBI rate limits slow this down.
+4. (dev, Sonnet batch)	under an hour to about a day	Batches usually finish within an hour. The documented window is 24 hours.
 
-6 (ChEMBL and PubTator)	tens of minutes	Rate-limited by the APIs.
+5. (PubMed sample)	tens of minutes	About 27 year-by-year searches plus fetches. NCBI rate limits slow this down.
 
-7 (colon batch)	under an hour to about a day	Same as step 6, for 313 pairs.
+6. (ChEMBL and PubTator)	tens of minutes	Rate-limited by the APIs.
 
-Cost. The LLM calls are small. The dev batch and the colon batch together cost a few dollars at the batch rate. Total cost was under $10. 
+7. (colon batch)	under an hour to about a day	Same as step 6, for 313 pairs.
+
+Cost: The LLM calls are small. The dev batch and the colon batch together cost a few dollars at the batch rate. Total cost was under $10. 
 
 Claude was used for help coding and project planning.
